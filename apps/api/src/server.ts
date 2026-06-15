@@ -16,6 +16,7 @@ import { keywordsRoute } from "./routes/keywords.js";
 import { auditsRoute } from "./routes/audits.js";
 import { rankingsRoute } from "./routes/rankings.js";
 import { gscRoute, gscCallbackRoute } from "./routes/integrations/gsc.js";
+import { aiRoute } from "./routes/ai.js";
 import type { AppEnv } from "./types.js";
 
 const app = new Hono<AppEnv>();
@@ -55,7 +56,7 @@ api.route("/keywords", keywordsRoute);
 api.route("/audits", auditsRoute);
 api.route("/rankings", rankingsRoute);
 api.route("/integrations/gsc", gscRoute);
-//   api.route("/ai", aiRoute);                // Phase 4
+api.route("/ai", aiRoute);
 //   api.route("/billing", billingRoute);      // Phase 5
 
 app.route("/api", api);

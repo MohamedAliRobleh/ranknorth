@@ -4,11 +4,12 @@
 
 import { createCrawlWorker } from "./crawlWorker.js";
 import { createRankWorker } from "./rankWorker.js";
+import { createAiWorker } from "./aiWorker.js";
 
 const workers = [
   createCrawlWorker(),
   createRankWorker(),
-  // createAiWorker(),  // wired in Phase 4
+  createAiWorker(),
 ];
 
 console.info(`👷 RankNorth workers started: ${workers.length} active`);

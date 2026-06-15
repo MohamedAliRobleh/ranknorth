@@ -86,4 +86,6 @@ pnpm dev                      # runs web + api together
 
 > **Local dev note:** run `npx playwright install chromium` once for the crawl worker. Production uses the Playwright Docker base image (already in `apps/api/Dockerfile`).
 
-Subsequent phases: AI Engine → Billing → Dashboard → Polish.
+✅ **Phase 4 — AI Engine**: Claude service (`@anthropic-ai/sdk`, model `claude-sonnet-4-6`, adaptive thinking, structured JSON output via `output_config.format` — no prefill) generating prioritized bilingual FR/EN recommendations and intent-based keyword clusters. `aiWorker` (BullMQ) triggered automatically after each crawl, writes recommendations back to the report. API routes: `/ai/cluster` (persists cluster+intent per keyword), `/ai/audits/:id/recommend` (regenerate). Verified: typecheck, server boot, AI routes 401-gated. (Live Claude calls require a real `ANTHROPIC_API_KEY`.)
+
+Subsequent phases: Billing → Dashboard → Polish.
