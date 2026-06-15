@@ -21,4 +21,8 @@ body {
   .glass {
     @apply border border-border/80 bg-surface/70 backdrop-blur-md;
   }
+
+  .input {
+    @apply w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm text-text-1 placeholder:text-text-2 focus:outline-none focus:ring-1 focus:ring-primary;
+  }
 }

@@ -11,7 +11,11 @@ import { SignInPage } from "@/pages/SignIn";
 import { SignUpPage } from "@/pages/SignUp";
 import { RequireOrganization } from "@/components/auth/RequireOrganization";
 import { AppShell } from "@/components/layout/AppShell";
-import { DashboardPlaceholder } from "@/pages/DashboardPlaceholder";
+import { Dashboard } from "@/pages/Dashboard";
+import { Keywords } from "@/pages/Keywords";
+import { Audit } from "@/pages/Audit";
+import { Reports } from "@/pages/Reports";
+import { Settings } from "@/pages/Settings";
 
 export default function App() {
   return (
@@ -27,7 +31,11 @@ export default function App() {
               <RequireOrganization>
                 <AppShell>
                   <Routes>
-                    <Route path="/" element={<DashboardPlaceholder />} />
+                    <Route path="/" element={<Dashboard />} />
+                    <Route path="/keywords" element={<Keywords />} />
+                    <Route path="/audit" element={<Audit />} />
+                    <Route path="/reports" element={<Reports />} />
+                    <Route path="/settings" element={<Settings />} />
                     <Route path="*" element={<Navigate to="/" replace />} />
                   </Routes>
                 </AppShell>

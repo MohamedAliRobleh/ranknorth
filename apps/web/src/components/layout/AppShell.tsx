@@ -3,6 +3,7 @@
 
 import type { ReactNode } from "react";
 import { NavLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { OrganizationSwitcher, UserButton } from "@clerk/clerk-react";
 import {
   LayoutDashboard,
@@ -12,16 +13,18 @@ import {
   Settings,
 } from "lucide-react";
 import { useMe } from "@/hooks/useApi";
+import { ProjectSelector } from "@/components/projects/ProjectSelector";
 
 const NAV = [
-  { to: "/", label: "Dashboard", icon: LayoutDashboard, end: true },
-  { to: "/keywords", label: "Keywords", icon: Search },
-  { to: "/audit", label: "Audit", icon: FileSearch },
-  { to: "/reports", label: "Reports", icon: FileText },
-  { to: "/settings", label: "Settings", icon: Settings },
-];
+  { to: "/", key: "dashboard", icon: LayoutDashboard, end: true },
+  { to: "/keywords", key: "keywords", icon: Search, end: false },
+  { to: "/audit", key: "audit", icon: FileSearch, end: false },
+  { to: "/reports", key: "reports", icon: FileText, end: false },
+  { to: "/settings", key: "settings", icon: Settings, end: false },
+] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
+  const { t } = useTranslation();
   const { data: me } = useMe();
 
   return (
@@ -33,7 +36,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </span>
         </div>
         <nav className="mt-4 flex flex-col gap-1">
-          {NAV.map(({ to, label, icon: Icon, end }) => (
+          {NAV.map(({ to, key, icon: Icon, end }) => (
             <NavLink
               key={to}
               to={to}
@@ -47,7 +50,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               }
             >
               <Icon size={18} />
-              {label}
+              {t(`nav.${key}`)}
             </NavLink>
           ))}
         </nav>
@@ -55,11 +58,14 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-between gap-4 border-b border-border px-6 py-3">
-          <OrganizationSwitcher
-            hidePersonal
-            afterSelectOrganizationUrl="/"
-            afterCreateOrganizationUrl="/"
-          />
+          <div className="flex items-center gap-3">
+            <OrganizationSwitcher
+              hidePersonal
+              afterSelectOrganizationUrl="/"
+              afterCreateOrganizationUrl="/"
+            />
+            <ProjectSelector />
+          </div>
           <div className="flex items-center gap-4">
             {me && <PlanBadge plan={me.organization.plan} />}
             <UserButton />

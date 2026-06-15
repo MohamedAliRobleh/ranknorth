@@ -1,0 +1,119 @@
+{
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "keywords": "Mots-clés",
+    "audit": "Audit",
+    "reports": "Rapports",
+    "settings": "Paramètres"
+  },
+  "common": {
+    "loading": "Chargement…",
+    "error": "Une erreur est survenue",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "add": "Ajouter",
+    "delete": "Supprimer",
+    "create": "Créer",
+    "close": "Fermer",
+    "retry": "Réessayer",
+    "noData": "Aucune donnée",
+    "all": "Tous",
+    "of": "sur"
+  },
+  "project": {
+    "select": "Sélectionner un site",
+    "none": "Aucun site",
+    "create": "Nouveau site",
+    "name": "Nom du site",
+    "domain": "Domaine",
+    "language": "Langue du site",
+    "created": "Site créé",
+    "noneYet": "Créez votre premier site pour commencer."
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "seoScore": "Score SEO",
+    "keywords": "Mots-clés suivis",
+    "avgPosition": "Position moyenne",
+    "criticalIssues": "Erreurs critiques",
+    "rankingTrend": "Évolution des positions",
+    "topMovers": "Plus grands mouvements",
+    "noAudit": "Lancez un audit pour voir votre score SEO."
+  },
+  "keywords": {
+    "title": "Mots-clés",
+    "add": "Ajouter des mots-clés",
+    "addPlaceholder": "Un mot-clé par ligne",
+    "term": "Mot-clé",
+    "position": "Position",
+    "change": "Évolution",
+    "volume": "Volume",
+    "difficulty": "Difficulté",
+    "intent": "Intention",
+    "cluster": "Cluster",
+    "checkRankings": "Vérifier les positions",
+    "cluster_action": "Regrouper par intention",
+    "empty": "Aucun mot-clé. Ajoutez-en pour suivre vos positions.",
+    "notRanked": "Non classé"
+  },
+  "audit": {
+    "title": "Audit technique",
+    "run": "Lancer un audit",
+    "running": "Audit en cours…",
+    "score": "Score",
+    "pagesCrawled": "Pages analysées",
+    "issues": "Problèmes",
+    "recommendations": "Recommandations IA",
+    "critical": "Critique",
+    "warning": "Avertissement",
+    "info": "Info",
+    "empty": "Aucun audit. Lancez-en un pour analyser votre site.",
+    "noRecommendations": "Recommandations en cours de génération…",
+    "regenerate": "Régénérer les recommandations",
+    "priority": "Priorité",
+    "impact": "Impact"
+  },
+  "reports": {
+    "title": "Rapports",
+    "date": "Date",
+    "score": "Score",
+    "issues": "Problèmes",
+    "export": "Exporter PDF",
+    "empty": "Aucun rapport disponible."
+  },
+  "settings": {
+    "title": "Paramètres",
+    "organization": "Organisation",
+    "plan": "Forfait",
+    "billing": "Facturation",
+    "manageBilling": "Gérer la facturation",
+    "upgrade": "Changer de forfait",
+    "team": "Équipe",
+    "language": "Langue de l'interface",
+    "integrations": "Intégrations",
+    "gscConnect": "Connecter Google Search Console",
+    "gscConnected": "Google Search Console connecté",
+    "gscDisconnect": "Déconnecter",
+    "trialEnds": "Essai jusqu'au",
+    "currentPlan": "Forfait actuel",
+    "usage": "Utilisation"
+  },
+  "plans": {
+    "choose": "Choisir",
+    "current": "Actuel",
+    "perMonth": "/mois",
+    "sites": "sites",
+    "keywords": "mots-clés",
+    "users": "utilisateurs",
+    "unlimited": "Illimité",
+    "pdfReports": "Rapports PDF",
+    "whiteLabel": "Marque blanche"
+  },
+  "status": {
+    "TRIALING": "Essai",
+    "ACTIVE": "Actif",
+    "PAST_DUE": "Paiement en retard",
+    "CANCELED": "Annulé",
+    "UNPAID": "Impayé"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "keywords": "Keywords",
+    "audit": "Audit",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "common": {
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "save": "Save",
+    "cancel": "Cancel",
+    "add": "Add",
+    "delete": "Delete",
+    "create": "Create",
+    "close": "Close",
+    "retry": "Retry",
+    "noData": "No data",
+    "all": "All",
+    "of": "of"
+  },
+  "project": {
+    "select": "Select a site",
+    "none": "No site",
+    "create": "New site",
+    "name": "Site name",
+    "domain": "Domain",
+    "language": "Site language",
+    "created": "Site created",
+    "noneYet": "Create your first site to get started."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "seoScore": "SEO Score",
+    "keywords": "Tracked keywords",
+    "avgPosition": "Average position",
+    "criticalIssues": "Critical issues",
+    "rankingTrend": "Ranking trend",
+    "topMovers": "Top movers",
+    "noAudit": "Run an audit to see your SEO score."
+  },
+  "keywords": {
+    "title": "Keywords",
+    "add": "Add keywords",
+    "addPlaceholder": "One keyword per line",
+    "term": "Keyword",
+    "position": "Position",
+    "change": "Change",
+    "volume": "Volume",
+    "difficulty": "Difficulty",
+    "intent": "Intent",
+    "cluster": "Cluster",
+    "checkRankings": "Check rankings",
+    "cluster_action": "Cluster by intent",
+    "empty": "No keywords yet. Add some to track your rankings.",
+    "notRanked": "Not ranked"
+  },
+  "audit": {
+    "title": "Technical audit",
+    "run": "Run audit",
+    "running": "Audit running…",
+    "score": "Score",
+    "pagesCrawled": "Pages crawled",
+    "issues": "Issues",
+    "recommendations": "AI recommendations",
+    "critical": "Critical",
+    "warning": "Warning",
+    "info": "Info",
+    "empty": "No audits yet. Run one to analyze your site.",
+    "noRecommendations": "Generating recommendations…",
+    "regenerate": "Regenerate recommendations",
+    "priority": "Priority",
+    "impact": "Impact"
+  },
+  "reports": {
+    "title": "Reports",
+    "date": "Date",
+    "score": "Score",
+    "issues": "Issues",
+    "export": "Export PDF",
+    "empty": "No reports available."
+  },
+  "settings": {
+    "title": "Settings",
+    "organization": "Organization",
+    "plan": "Plan",
+    "billing": "Billing",
+    "manageBilling": "Manage billing",
+    "upgrade": "Change plan",
+    "team": "Team",
+    "language": "Interface language",
+    "integrations": "Integrations",
+    "gscConnect": "Connect Google Search Console",
+    "gscConnected": "Google Search Console connected",
+    "gscDisconnect": "Disconnect",
+    "trialEnds": "Trial ends",
+    "currentPlan": "Current plan",
+    "usage": "Usage"
+  },
+  "plans": {
+    "choose": "Choose",
+    "current": "Current",
+    "perMonth": "/month",
+    "sites": "sites",
+    "keywords": "keywords",
+    "users": "users",
+    "unlimited": "Unlimited",
+    "pdfReports": "PDF reports",
+    "whiteLabel": "White-label"
+  },
+  "status": {
+    "TRIALING": "Trial",
+    "ACTIVE": "Active",
+    "PAST_DUE": "Past due",
+    "CANCELED": "Canceled",
+    "UNPAID": "Unpaid"
+  }
+}
