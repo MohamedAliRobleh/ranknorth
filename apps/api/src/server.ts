@@ -10,6 +10,8 @@ import { env } from "./lib/env.js";
 import { requireAuth } from "./middleware/auth.js";
 import { requireTenant } from "./middleware/tenant.js";
 import { clerkWebhook } from "./routes/webhooks/clerk.js";
+import { stripeWebhook } from "./routes/webhooks/stripe.js";
+import { billingRoute } from "./routes/billing.js";
 import { meRoute } from "./routes/me.js";
 import { projectsRoute } from "./routes/projects.js";
 import { keywordsRoute } from "./routes/keywords.js";
@@ -43,6 +45,7 @@ app.get("/", (c) => c.json({ name: "RankNorth API", version: "0.1.0" }));
 // match first: the Clerk webhook (raw signature) and the GSC OAuth callback
 // (trusts the signed state token).
 app.route("/api/webhooks/clerk", clerkWebhook);
+app.route("/api/webhooks/stripe", stripeWebhook);
 app.route("/api/integrations/gsc/callback", gscCallbackRoute);
 
 // ── Authenticated, tenant-scoped API ──────────────────────────
@@ -57,7 +60,7 @@ api.route("/audits", auditsRoute);
 api.route("/rankings", rankingsRoute);
 api.route("/integrations/gsc", gscRoute);
 api.route("/ai", aiRoute);
-//   api.route("/billing", billingRoute);      // Phase 5
+api.route("/billing", billingRoute);
 
 app.route("/api", api);
 

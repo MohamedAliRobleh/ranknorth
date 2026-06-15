@@ -88,4 +88,6 @@ pnpm dev                      # runs web + api together
 
 ✅ **Phase 4 — AI Engine**: Claude service (`@anthropic-ai/sdk`, model `claude-sonnet-4-6`, adaptive thinking, structured JSON output via `output_config.format` — no prefill) generating prioritized bilingual FR/EN recommendations and intent-based keyword clusters. `aiWorker` (BullMQ) triggered automatically after each crawl, writes recommendations back to the report. API routes: `/ai/cluster` (persists cluster+intent per keyword), `/ai/audits/:id/recommend` (regenerate). Verified: typecheck, server boot, AI routes 401-gated. (Live Claude calls require a real `ANTHROPIC_API_KEY`.)
 
-Subsequent phases: Billing → Dashboard → Polish.
+✅ **Phase 5 — Billing**: Stripe service (subscriptions, customer creation, plan↔price mapping, status sync), 3 plans (Starter 49 / Pro 99 / Agency 299 CAD/mo) via a one-time setup script (`src/scripts/stripe-setup.ts`). Stripe Checkout + Customer Portal routes (`/billing/checkout`, `/billing/portal`, `/billing/plans`). Webhook (`/webhooks/stripe`, signature-verified, pre-auth) syncs `subscriptionStatus`/`plan`/`trialEndsAt` to Neon on subscribe/update/cancel/payment-failure — consumed by the Phase 2 `planGuard`. Verified: typecheck, billing routes 401-gated, webhook rejects missing/invalid signatures (400). (Live flow requires real Stripe keys + `stripe listen`.)
+
+Subsequent phases: Dashboard → Polish.
