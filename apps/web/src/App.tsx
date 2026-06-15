@@ -1,24 +1,44 @@
-// Phase 1 shell. Routing, Clerk auth, i18n and the dashboard land in later phases.
+// Top-level routing + auth gating.
+//   /sign-in, /sign-up  -> public Clerk auth pages
+//   everything else      -> requires a signed-in user AND an active organization
+//
+// The full dashboard pages land in Phase 6; for now the shell proves the
+// auth + tenant + onboarding flow end-to-end.
+
+import { Routes, Route, Navigate } from "react-router-dom";
+import { SignedIn, SignedOut, RedirectToSignIn } from "@clerk/clerk-react";
+import { SignInPage } from "@/pages/SignIn";
+import { SignUpPage } from "@/pages/SignUp";
+import { RequireOrganization } from "@/components/auth/RequireOrganization";
+import { AppShell } from "@/components/layout/AppShell";
+import { DashboardPlaceholder } from "@/pages/DashboardPlaceholder";
 
 export default function App() {
   return (
-    <div className="flex min-h-full flex-col items-center justify-center gap-6 px-6 text-center">
-      <div className="glass rounded-2xl px-10 py-12">
-        <p className="font-mono text-sm uppercase tracking-[0.3em] text-text-2">
-          SEO Intelligence
-        </p>
-        <h1 className="mt-3 text-4xl font-semibold text-text-1">
-          Rank<span className="text-primary">North</span>
-        </h1>
-        <p className="mt-4 max-w-md text-text-2">
-          Plateforme SEO multi-tenant pour le marché canadien. Infrastructure prête —
-          dashboard et moteurs en cours de construction.
-        </p>
-        <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-success/30 bg-success/10 px-3 py-1 font-mono text-xs text-success">
-          <span className="h-2 w-2 rounded-full bg-success" />
-          Phase 1 · Infrastructure
-        </div>
-      </div>
-    </div>
+    <Routes>
+      <Route path="/sign-in/*" element={<SignInPage />} />
+      <Route path="/sign-up/*" element={<SignUpPage />} />
+
+      <Route
+        path="/*"
+        element={
+          <>
+            <SignedIn>
+              <RequireOrganization>
+                <AppShell>
+                  <Routes>
+                    <Route path="/" element={<DashboardPlaceholder />} />
+                    <Route path="*" element={<Navigate to="/" replace />} />
+                  </Routes>
+                </AppShell>
+              </RequireOrganization>
+            </SignedIn>
+            <SignedOut>
+              <RedirectToSignIn />
+            </SignedOut>
+          </>
+        }
+      />
+    </Routes>
   );
 }

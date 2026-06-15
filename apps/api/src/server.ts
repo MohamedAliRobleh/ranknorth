@@ -7,8 +7,13 @@ import { cors } from "hono/cors";
 import { secureHeaders } from "hono/secure-headers";
 import { logger } from "hono/logger";
 import { env } from "./lib/env.js";
+import { requireAuth } from "./middleware/auth.js";
+import { requireTenant } from "./middleware/tenant.js";
+import { clerkWebhook } from "./routes/webhooks/clerk.js";
+import { meRoute } from "./routes/me.js";
+import type { AppEnv } from "./types.js";
 
-const app = new Hono();
+const app = new Hono<AppEnv>();
 
 app.use("*", logger());
 app.use("*", secureHeaders());
@@ -28,13 +33,24 @@ app.get("/health", (c) =>
 
 app.get("/", (c) => c.json({ name: "RankNorth API", version: "0.1.0" }));
 
-// Route modules are mounted here as each phase lands them:
-//   app.route("/api/projects", projectsRoute);   // Phase 2/6
-//   app.route("/api/keywords", keywordsRoute);    // Phase 3
-//   app.route("/api/audits", auditsRoute);        // Phase 3
-//   app.route("/api/rankings", rankingsRoute);    // Phase 3
-//   app.route("/api/ai", aiRoute);                // Phase 4
-//   app.route("/api/billing", billingRoute);      // Phase 5
+// Webhooks must be registered BEFORE auth (no session, raw signature verified).
+app.route("/api/webhooks/clerk", clerkWebhook);
+
+// ── Authenticated, tenant-scoped API ──────────────────────────
+const api = new Hono<AppEnv>();
+api.use("*", requireAuth);
+api.use("*", requireTenant);
+
+api.route("/me", meRoute);
+// Mounted in later phases (all already tenant-scoped):
+//   api.route("/projects", projectsRoute);   // Phase 6
+//   api.route("/keywords", keywordsRoute);    // Phase 3
+//   api.route("/audits", auditsRoute);        // Phase 3
+//   api.route("/rankings", rankingsRoute);    // Phase 3
+//   api.route("/ai", aiRoute);                // Phase 4
+//   api.route("/billing", billingRoute);      // Phase 5
+
+app.route("/api", api);
 
 app.notFound((c) => c.json({ error: "Not found" }, 404));
 app.onError((err, c) => {

@@ -78,6 +78,8 @@ pnpm dev                      # runs web + api together
 
 ## Build status
 
-✅ **Phase 1 — Infrastructure** complete: monorepo, Prisma schema, shared DB client, Hono API (boots + health check verified), Vite/Tailwind frontend (builds), Docker/Railway/Vercel configs, GitHub Actions CI.
+✅ **Phase 1 — Infrastructure**: monorepo, Prisma schema, shared DB client, Hono API (boots + health check verified), Vite/Tailwind frontend (builds), Docker/Railway/Vercel configs, GitHub Actions CI.
 
-Subsequent phases: Auth & Tenant → Core SEO Engine → AI Engine → Billing → Dashboard → Polish.
+✅ **Phase 2 — Auth & Tenant**: Clerk auth middleware (`requireAuth`), tenant resolution + `organizationId` injection (`requireTenant`), plan enforcement (`requireActiveSubscription`, `enforceLimit`), Clerk webhook onboarding sync (org → 14-day trial, membership roles), `/api/me` tenant context. Frontend: ClerkProvider, sign-in/up, organization onboarding gate, authenticated app shell with org switcher + trial banner. Verified: API returns 401 unauth / 200 health; web builds with full auth flow.
+
+Subsequent phases: Core SEO Engine → AI Engine → Billing → Dashboard → Polish.
