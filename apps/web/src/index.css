@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg text-text-1 font-display antialiased;
+}
+
+/* Subtle glassmorphism surface used across cards/panels. */
+@layer components {
+  .glass {
+    @apply border border-border/80 bg-surface/70 backdrop-blur-md;
+  }
+}

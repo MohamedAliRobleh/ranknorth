@@ -1,0 +1,189 @@
+// RankNorth — Prisma schema (multi-tenant, isolated by organizationId)
+// Owner: Alex Mercer (Architecture)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ─── AUTH & TENANTS ───────────────────────────────────────────
+
+model Organization {
+  id                   String             @id @default(cuid())
+  clerkOrgId           String             @unique
+  name                 String
+  slug                 String             @unique
+  plan                 Plan               @default(STARTER)
+  stripeCustomerId     String?            @unique
+  stripeSubscriptionId String?            @unique
+  subscriptionStatus   SubscriptionStatus @default(TRIALING)
+  trialEndsAt          DateTime?
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+
+  projects     Project[]
+  users        OrganizationUser[]
+  auditReports AuditReport[]
+  keywords     Keyword[]
+  rankings     Ranking[]
+  integrations Integration[]
+}
+
+model OrganizationUser {
+  id             String       @id @default(cuid())
+  clerkUserId    String
+  organizationId String
+  role           UserRole     @default(MEMBER)
+  createdAt      DateTime     @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([clerkUserId, organizationId])
+  @@index([organizationId])
+}
+
+// ─── INTEGRATIONS (per-tenant OAuth tokens, e.g. GSC) ──────────
+
+model Integration {
+  id             String          @id @default(cuid())
+  organizationId String
+  provider       IntegrationType
+  accessToken    String
+  refreshToken   String?
+  expiresAt      DateTime?
+  metadata       Json?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, provider])
+  @@index([organizationId])
+}
+
+// ─── PROJECTS (SEO sites) ─────────────────────────────────────
+
+model Project {
+  id             String   @id @default(cuid())
+  organizationId String
+  name           String
+  domain         String
+  language       Language @default(FR)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  keywords     Keyword[]
+  auditReports AuditReport[]
+  rankings     Ranking[]
+
+  @@index([organizationId])
+}
+
+// ─── KEYWORDS & RANKINGS ──────────────────────────────────────
+
+model Keyword {
+  id             String   @id @default(cuid())
+  projectId      String
+  organizationId String
+  term           String
+  targetUrl      String?
+  searchVolume   Int?
+  difficulty     Float?
+  intent         String?
+  cluster        String?
+  createdAt      DateTime @default(now())
+
+  project      Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  rankings     Ranking[]
+
+  @@index([projectId])
+  @@index([organizationId])
+}
+
+model Ranking {
+  id               String   @id @default(cuid())
+  keywordId        String
+  projectId        String
+  organizationId   String
+  position         Int
+  previousPosition Int?
+  url              String?
+  checkedAt        DateTime @default(now())
+
+  keyword      Keyword      @relation(fields: [keywordId], references: [id], onDelete: Cascade)
+  project      Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([keywordId])
+  @@index([projectId])
+  @@index([organizationId])
+  @@index([checkedAt])
+}
+
+// ─── AUDIT REPORTS ────────────────────────────────────────────
+
+model AuditReport {
+  id              String       @id @default(cuid())
+  projectId       String
+  organizationId  String
+  seoScore        Int
+  issuesCritical  Int          @default(0)
+  issuesWarning   Int          @default(0)
+  issuesInfo      Int          @default(0)
+  issues          Json
+  recommendations Json
+  crawledPages    Int          @default(0)
+  status          AuditStatus  @default(PENDING)
+  createdAt       DateTime     @default(now())
+
+  project      Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@index([organizationId])
+}
+
+// ─── ENUMS ────────────────────────────────────────────────────
+
+enum Plan {
+  STARTER
+  PRO
+  AGENCY
+}
+
+enum SubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELED
+  UNPAID
+}
+
+enum UserRole {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+enum Language {
+  FR
+  EN
+}
+
+enum IntegrationType {
+  GOOGLE_SEARCH_CONSOLE
+}
+
+enum AuditStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+}

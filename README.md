@@ -1,0 +1,83 @@
+# RankNorth
+
+Multi-tenant SEO SaaS for the Canadian market (bilingual FR/EN). Built as a pnpm + Turborepo monorepo, deployable on **Vercel** (frontend) and **Railway** (backend + workers + Redis), backed by **Neon** PostgreSQL.
+
+## Stack
+
+| Layer       | Tech                                                          |
+| ----------- | ------------------------------------------------------------- |
+| Frontend    | React 18 · Vite · Tailwind CSS · Framer Motion · Zustand · react-i18next · Recharts |
+| API         | Hono (Node.js) · Zod                                          |
+| Auth        | Clerk (multi-tenant Organizations)                            |
+| Database    | Neon PostgreSQL · Prisma ORM                                  |
+| Jobs        | BullMQ · Redis · Playwright workers                           |
+| AI          | Anthropic Claude (`claude-sonnet-4-6`)                        |
+| SEO data    | DataForSEO · Google Search Console API                        |
+| Billing     | Stripe (subscriptions, webhooks, customer portal)            |
+| Deploy      | Vercel · Railway · GitHub Actions · Docker                    |
+
+## Repository layout
+
+```
+ranknorth/
+├── apps/
+│   ├── web/      # React + Vite frontend
+│   └── api/      # Hono backend + BullMQ workers
+├── packages/
+│   └── db/       # Shared Prisma schema + client (@ranknorth/db)
+├── .github/workflows/ci.yml
+└── turbo.json
+```
+
+## Prerequisites
+
+- Node.js ≥ 20
+- pnpm 11 (`npm i -g pnpm`)
+- A Neon database, Clerk app, Stripe account, Anthropic API key, and Redis instance for full functionality.
+
+## Getting started
+
+```bash
+pnpm install
+cp .env.example .env          # fill in real values
+pnpm db:generate              # generate Prisma client
+pnpm db:migrate               # apply migrations to your Neon dev branch
+pnpm db:seed                  # optional demo data
+pnpm dev                      # runs web + api together
+```
+
+- Web: http://localhost:5173
+- API: http://localhost:8787 (health check at `/health`)
+
+> **Env var note:** the frontend uses Vite, so browser-exposed variables use the `VITE_` prefix (not `NEXT_PUBLIC_`).
+
+## Scripts
+
+| Command             | Description                              |
+| ------------------- | ---------------------------------------- |
+| `pnpm dev`          | Run web + api in watch mode (Turborepo)  |
+| `pnpm build`        | Build all packages                       |
+| `pnpm typecheck`    | TypeScript check across the workspace    |
+| `pnpm db:generate`  | Generate the Prisma client               |
+| `pnpm db:migrate`   | Create/apply a dev migration             |
+| `pnpm db:studio`    | Open Prisma Studio                       |
+| `pnpm --filter @ranknorth/api worker` | Run the BullMQ workers (Phase 3+) |
+
+## Multi-tenancy rules
+
+1. Every DB query is scoped by `organizationId` — no exceptions.
+2. No cross-tenant data access; the plan guard validates on every call.
+3. All external API keys live in `.env`, accessed only by the backend.
+4. The frontend never sees external API keys.
+
+## Deployment
+
+- **Frontend → Vercel:** `apps/web/vercel.json` configures the Vite build, SPA rewrites, and asset caching.
+- **Backend → Railway:** `apps/api/Dockerfile` + `railway.json`. Deploy two services from the same image — one with `start` (API), one with `worker:start` (workers) — plus a Redis plugin.
+- **Database → Neon:** use separate branches for dev/staging/prod.
+
+## Build status
+
+✅ **Phase 1 — Infrastructure** complete: monorepo, Prisma schema, shared DB client, Hono API (boots + health check verified), Vite/Tailwind frontend (builds), Docker/Railway/Vercel configs, GitHub Actions CI.
+
+Subsequent phases: Auth & Tenant → Core SEO Engine → AI Engine → Billing → Dashboard → Polish.
