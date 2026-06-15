@@ -11,6 +11,11 @@ import { requireAuth } from "./middleware/auth.js";
 import { requireTenant } from "./middleware/tenant.js";
 import { clerkWebhook } from "./routes/webhooks/clerk.js";
 import { meRoute } from "./routes/me.js";
+import { projectsRoute } from "./routes/projects.js";
+import { keywordsRoute } from "./routes/keywords.js";
+import { auditsRoute } from "./routes/audits.js";
+import { rankingsRoute } from "./routes/rankings.js";
+import { gscRoute, gscCallbackRoute } from "./routes/integrations/gsc.js";
 import type { AppEnv } from "./types.js";
 
 const app = new Hono<AppEnv>();
@@ -33,8 +38,11 @@ app.get("/health", (c) =>
 
 app.get("/", (c) => c.json({ name: "RankNorth API", version: "0.1.0" }));
 
-// Webhooks must be registered BEFORE auth (no session, raw signature verified).
+// Public routes (no session). Registered BEFORE the authed /api group so they
+// match first: the Clerk webhook (raw signature) and the GSC OAuth callback
+// (trusts the signed state token).
 app.route("/api/webhooks/clerk", clerkWebhook);
+app.route("/api/integrations/gsc/callback", gscCallbackRoute);
 
 // ── Authenticated, tenant-scoped API ──────────────────────────
 const api = new Hono<AppEnv>();
@@ -42,11 +50,11 @@ api.use("*", requireAuth);
 api.use("*", requireTenant);
 
 api.route("/me", meRoute);
-// Mounted in later phases (all already tenant-scoped):
-//   api.route("/projects", projectsRoute);   // Phase 6
-//   api.route("/keywords", keywordsRoute);    // Phase 3
-//   api.route("/audits", auditsRoute);        // Phase 3
-//   api.route("/rankings", rankingsRoute);    // Phase 3
+api.route("/projects", projectsRoute);
+api.route("/keywords", keywordsRoute);
+api.route("/audits", auditsRoute);
+api.route("/rankings", rankingsRoute);
+api.route("/integrations/gsc", gscRoute);
 //   api.route("/ai", aiRoute);                // Phase 4
 //   api.route("/billing", billingRoute);      // Phase 5
 

@@ -82,4 +82,8 @@ pnpm dev                      # runs web + api together
 
 ✅ **Phase 2 — Auth & Tenant**: Clerk auth middleware (`requireAuth`), tenant resolution + `organizationId` injection (`requireTenant`), plan enforcement (`requireActiveSubscription`, `enforceLimit`), Clerk webhook onboarding sync (org → 14-day trial, membership roles), `/api/me` tenant context. Frontend: ClerkProvider, sign-in/up, organization onboarding gate, authenticated app shell with org switcher + trial banner. Verified: API returns 401 unauth / 200 health; web builds with full auth flow.
 
-Subsequent phases: Core SEO Engine → AI Engine → Billing → Dashboard → Polish.
+✅ **Phase 3 — Core SEO Engine**: DataForSEO service (keyword metrics + SERP positions, Canada location), Playwright crawl engine (BFS on-page audit → weighted score + categorized issues, **verified against example.com**), Google Search Console per-tenant OAuth (signed state, token refresh, search analytics), BullMQ `crawlWorker` + `rankWorker` (retry 3× backoff, tenant-scoped). API routes: `/projects`, `/keywords` (batch + DataForSEO enrichment), `/audits` (trigger crawl), `/rankings` (trigger SERP check), `/integrations/gsc`. Verified: all routes 401-gated, GSC callback public 302, crawler produces real scores.
+
+> **Local dev note:** run `npx playwright install chromium` once for the crawl worker. Production uses the Playwright Docker base image (already in `apps/api/Dockerfile`).
+
+Subsequent phases: AI Engine → Billing → Dashboard → Polish.
