@@ -103,6 +103,8 @@ pnpm dev                      # runs web + api together
   The `buildSeries` generator is unit-tested (4/4).
 - **Daily SERP scheduler** (`workers/scheduler.ts`) — enqueues a rank check for every project once per day, guarded by a Redis day-key so only one worker instance runs the sweep.
 - **Integration tests** — `src/app.test.ts` exercises the full Hono middleware stack in-process via `app.request()` (health, 401 gating, webhook signature rejection, public callback redirect, 404). **15/15 tests pass** (`pnpm --filter @ranknorth/api test`).
+- **ESLint** — flat config (`eslint.config.mjs`) with typescript-eslint + React Hooks/Refresh rules; `pnpm lint` clean across all 3 packages.
+- **CI** — `.github/workflows/ci.yml` now runs `install → db:generate → lint → typecheck → test → build` on every push/PR.
 - **Docs** — [`docs/API.md`](docs/API.md) (endpoint reference) and [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) (step-by-step production deploy).
 
 ---

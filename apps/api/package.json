@@ -10,7 +10,7 @@
     "worker": "tsx --env-file=../../.env src/workers/index.ts",
     "worker:start": "node dist/workers/index.js",
     "lint": "eslint src",
-    "test": "node --import tsx --env-file=../../.env --test --test-force-exit \"src/**/*.test.ts\"",
+    "test": "node --import tsx --env-file-if-exists=../../.env --test --test-force-exit \"src/**/*.test.ts\"",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

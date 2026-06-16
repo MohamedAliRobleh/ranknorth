@@ -27,8 +27,22 @@ jobs:
       - name: Generate Prisma client
         run: pnpm db:generate
 
+      - name: Lint
+        run: pnpm lint
+
       - name: Typecheck
         run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+        env:
+          DATABASE_URL: postgresql://user:pass@localhost:5432/ci
+          CLERK_SECRET_KEY: sk_test_ci
+          CLERK_WEBHOOK_SECRET: whsec_ci
+          ANTHROPIC_API_KEY: sk-ant-ci
+          STRIPE_SECRET_KEY: sk_test_ci
+          STRIPE_WEBHOOK_SECRET: whsec_ci
+          REDIS_URL: redis://localhost:6379
 
       - name: Build
         run: pnpm build
