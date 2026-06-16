@@ -105,6 +105,7 @@ pnpm dev                      # runs web + api together
 - **Integration tests** — `src/app.test.ts` exercises the full Hono middleware stack in-process via `app.request()` (health, 401 gating, webhook signature rejection, public callback redirect, 404). **15/15 tests pass** (`pnpm --filter @ranknorth/api test`).
 - **ESLint** — flat config (`eslint.config.mjs`) with typescript-eslint + React Hooks/Refresh rules; `pnpm lint` clean across all 3 packages.
 - **Prettier** — `.prettierrc.json` (double quotes, semicolons, trailing commas, 90 cols); whole codebase formatted, `pnpm format:check` clean.
+- **Pre-commit hook** — Husky + lint-staged run `eslint --fix` + `prettier --write` on staged files before each commit (`.husky/pre-commit`).
 - **CI** — `.github/workflows/ci.yml` runs `install → db:generate → format:check → lint → typecheck → test → build` on every push/PR.
 - **Docs** — [`docs/API.md`](docs/API.md) (endpoint reference) and [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) (step-by-step production deploy).
 
