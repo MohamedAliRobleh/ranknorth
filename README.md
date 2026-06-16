@@ -94,6 +94,12 @@ pnpm dev                      # runs web + api together
 
 ✅ **Phase 7 — Polish & Production**: Redis-backed per-tenant **rate limiting** (120 req/min, fails open). Server-side **PDF export** (Playwright Chromium, plan-gated, white-label for Agency) wired to the Reports page. React **error boundary** with on-brand fallback. **Vercel Analytics** + Hono request logging + `/health` probe (monitoring). **Unit tests** (`node --test`) for OAuth state signing, plan limits, and Stripe status mapping — **8/8 pass**. Full **API documentation** (`docs/API.md`). Verified: typecheck 3/3, web build, tests 8/8, server boot clean (only Redis-down noise locally).
 
+### Post-sprint hardening
+
+- **Daily SERP scheduler** (`workers/scheduler.ts`) — enqueues a rank check for every project once per day, guarded by a Redis day-key so only one worker instance runs the sweep.
+- **Integration tests** — `src/app.test.ts` exercises the full Hono middleware stack in-process via `app.request()` (health, 401 gating, webhook signature rejection, public callback redirect, 404). **15/15 tests pass** (`pnpm --filter @ranknorth/api test`).
+- **Docs** — [`docs/API.md`](docs/API.md) (endpoint reference) and [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) (step-by-step production deploy).
+
 ---
 
-**All 7 phases complete.** Production-ready monorepo deployable to Vercel (web) + Railway (api/workers/Redis) + Neon (Postgres). Plug real credentials into `.env`, run `pnpm db:migrate`, and the Stripe setup script, then deploy.
+**All 7 phases complete.** Production-ready monorepo deployable to Vercel (web) + Railway (api/workers/Redis) + Neon (Postgres). Follow [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md): plug real credentials into `.env`, run `pnpm db:migrate`, run the Stripe setup script, configure webhooks, then deploy.
