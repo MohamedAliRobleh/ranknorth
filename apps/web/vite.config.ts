@@ -4,6 +4,9 @@ import path from "node:path";
 
 export default defineConfig({
   plugins: [react()],
+  // The single source of truth for env vars lives at the monorepo root (.env),
+  // per .env.example. Point Vite there so VITE_* vars are loaded in dev/build.
+  envDir: path.resolve(__dirname, "../.."),
   resolve: {
     alias: { "@": path.resolve(__dirname, "./src") },
   },
