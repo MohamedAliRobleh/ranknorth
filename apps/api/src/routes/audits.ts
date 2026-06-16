@@ -4,6 +4,8 @@ import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
 import { crawlQueue } from "../lib/queue.js";
 import { requireActiveSubscription } from "../middleware/planGuard.js";
+import { PLAN_LIMITS } from "../config/plans.js";
+import { generateAuditPdf } from "../services/pdf.js";
 import type { AppEnv } from "../types.js";
 
 export const auditsRoute = new Hono<AppEnv>();
@@ -28,6 +30,32 @@ auditsRoute.get("/:id", async (c) => {
   });
   if (!report) return c.json({ error: "Not found" }, 404);
   return c.json({ report });
+});
+
+// PDF export — gated on the plan's pdfReports flag; white-label for AGENCY.
+auditsRoute.get("/:id/pdf", async (c) => {
+  const org = c.get("org");
+  const limits = PLAN_LIMITS[org.plan];
+  if (!limits.pdfReports) {
+    return c.json(
+      { error: "PDF reports are not available on your plan", code: "PLAN_FEATURE" },
+      403,
+    );
+  }
+
+  const report = await prisma.auditReport.findFirst({
+    where: { id: c.req.param("id"), organizationId: org.id },
+    include: { project: true },
+  });
+  if (!report) return c.json({ error: "Not found" }, 404);
+
+  const pdf = await generateAuditPdf(report, report.project, limits.whiteLabel);
+  return new Response(new Uint8Array(pdf), {
+    headers: {
+      "Content-Type": "application/pdf",
+      "Content-Disposition": `attachment; filename="audit-${report.id}.pdf"`,
+    },
+  });
 });
 
 auditsRoute.post("/", requireActiveSubscription, async (c) => {

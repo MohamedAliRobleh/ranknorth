@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { FileDown } from "lucide-react";
+import { useAuth } from "@clerk/clerk-react";
 import { useActiveProject } from "@/hooks/useActiveProject";
 import { useAudits, type AuditReport } from "@/hooks/useResources";
 import { Button, Badge, EmptyState, PageHeader, Spinner } from "@/components/ui/primitives";
@@ -7,8 +8,28 @@ import { ProjectsEmpty } from "@/components/projects/ProjectsEmpty";
 
 export function Reports() {
   const { t, i18n } = useTranslation();
+  const { getToken } = useAuth();
   const { activeProjectId, projects, isLoading } = useActiveProject();
   const { data: reports, isLoading: loading } = useAudits(activeProjectId);
+
+  // Server-side PDF (plan-gated); falls back to browser print if unavailable.
+  async function exportPdf(report: AuditReport) {
+    try {
+      const token = await getToken();
+      const res = await fetch(`/api/audits/${report.id}/pdf`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
+      if (!res.ok) throw new Error("PDF unavailable");
+      const blob = await res.blob();
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `audit-${report.id}.pdf`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    } catch {
+      printReport(report);
+    }
+  }
 
   if (isLoading) return <Spinner label={t("common.loading")} />;
   if (projects.length === 0) return <ProjectsEmpty />;
@@ -48,7 +69,7 @@ export function Reports() {
                     </span>
                   </td>
                   <td className="px-4 py-3 text-right">
-                    <Button variant="ghost" onClick={() => exportReport(r)}>
+                    <Button variant="ghost" onClick={() => exportPdf(r)}>
                       <FileDown size={16} /> {t("reports.export")}
                     </Button>
                   </td>
@@ -62,8 +83,8 @@ export function Reports() {
   );
 }
 
-// Browser-print export. Server-side Puppeteer PDF (white-label) lands in Phase 7.
-function exportReport(report: AuditReport) {
+// Fallback when the server PDF endpoint is unavailable (e.g. plan without PDF).
+function printReport(report: AuditReport) {
   const win = window.open("", "_blank");
   if (!win) return;
   win.document.write(`

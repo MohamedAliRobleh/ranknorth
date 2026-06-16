@@ -92,4 +92,8 @@ pnpm dev                      # runs web + api together
 
 ✅ **Phase 6 — Frontend Dashboard**: Full bilingual (FR/EN) dashboard. i18n via react-i18next (persisted), UI design-system primitives (Button/Card/Badge/Modal/Spinner), Zustand active-project store, typed React Query hooks for every resource. Pages: **Dashboard** (KPIs + Recharts ranking trend + top movers), **Keywords** (table, batch add, rank check, AI cluster), **Audit** (run crawl, issues + AI recommendations, live polling), **Reports** (history + PDF export), **Settings** (org, plan cards + Stripe checkout/portal, GSC connect, language switch). Project selector + create modal in the top bar. Verified: typecheck (3/3), production build (2714 modules, 79 kB gzip). (Runtime rendering requires a real `VITE_CLERK_PUBLISHABLE_KEY`.)
 
-Subsequent phase: Polish & Production (PDF via Puppeteer, rate limiting, error boundaries, monitoring, docs).
+✅ **Phase 7 — Polish & Production**: Redis-backed per-tenant **rate limiting** (120 req/min, fails open). Server-side **PDF export** (Playwright Chromium, plan-gated, white-label for Agency) wired to the Reports page. React **error boundary** with on-brand fallback. **Vercel Analytics** + Hono request logging + `/health` probe (monitoring). **Unit tests** (`node --test`) for OAuth state signing, plan limits, and Stripe status mapping — **8/8 pass**. Full **API documentation** (`docs/API.md`). Verified: typecheck 3/3, web build, tests 8/8, server boot clean (only Redis-down noise locally).
+
+---
+
+**All 7 phases complete.** Production-ready monorepo deployable to Vercel (web) + Railway (api/workers/Redis) + Neon (Postgres). Plug real credentials into `.env`, run `pnpm db:migrate`, and the Stripe setup script, then deploy.

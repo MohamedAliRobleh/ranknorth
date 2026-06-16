@@ -10,6 +10,7 @@
     "worker": "tsx --env-file=../../.env src/workers/index.ts",
     "worker:start": "node dist/workers/index.js",
     "lint": "eslint src",
+    "test": "node --import tsx --env-file=../../.env --test \"src/**/*.test.ts\"",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

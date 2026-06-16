@@ -9,6 +9,7 @@ import { logger } from "hono/logger";
 import { env } from "./lib/env.js";
 import { requireAuth } from "./middleware/auth.js";
 import { requireTenant } from "./middleware/tenant.js";
+import { rateLimit } from "./middleware/rateLimit.js";
 import { clerkWebhook } from "./routes/webhooks/clerk.js";
 import { stripeWebhook } from "./routes/webhooks/stripe.js";
 import { billingRoute } from "./routes/billing.js";
@@ -52,6 +53,7 @@ app.route("/api/integrations/gsc/callback", gscCallbackRoute);
 const api = new Hono<AppEnv>();
 api.use("*", requireAuth);
 api.use("*", requireTenant);
+api.use("*", rateLimit({ windowSec: 60, max: 120 })); // per-tenant, 120 req/min
 
 api.route("/me", meRoute);
 api.route("/projects", projectsRoute);
