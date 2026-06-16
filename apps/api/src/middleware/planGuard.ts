@@ -11,31 +11,23 @@ import type { AppEnv } from "../types.js";
 
 const ACTIVE_STATUSES = new Set(["TRIALING", "ACTIVE"]);
 
-export const requireActiveSubscription = createMiddleware<AppEnv>(
-  async (c, next) => {
-    const org = c.get("org");
+export const requireActiveSubscription = createMiddleware<AppEnv>(async (c, next) => {
+  const org = c.get("org");
 
-    if (!ACTIVE_STATUSES.has(org.subscriptionStatus)) {
-      return c.json(
-        { error: "Subscription inactive", code: "SUBSCRIPTION_INACTIVE" },
-        402,
-      );
-    }
+  if (!ACTIVE_STATUSES.has(org.subscriptionStatus)) {
+    return c.json({ error: "Subscription inactive", code: "SUBSCRIPTION_INACTIVE" }, 402);
+  }
 
-    if (
-      org.subscriptionStatus === "TRIALING" &&
-      org.trialEndsAt &&
-      org.trialEndsAt.getTime() < Date.now()
-    ) {
-      return c.json(
-        { error: "Trial expired", code: "TRIAL_EXPIRED" },
-        402,
-      );
-    }
+  if (
+    org.subscriptionStatus === "TRIALING" &&
+    org.trialEndsAt &&
+    org.trialEndsAt.getTime() < Date.now()
+  ) {
+    return c.json({ error: "Trial expired", code: "TRIAL_EXPIRED" }, 402);
+  }
 
-    await next();
-  },
-);
+  await next();
+});
 
 type LimitedResource = "project" | "keyword" | "user";
 

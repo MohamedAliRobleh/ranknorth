@@ -29,7 +29,9 @@ export function Dashboard() {
       .map((k) => k.rankings[0]?.position)
       .filter((p): p is number => typeof p === "number");
     if (positions.length === 0) return null;
-    return Math.round((positions.reduce((a, b) => a + b, 0) / positions.length) * 10) / 10;
+    return (
+      Math.round((positions.reduce((a, b) => a + b, 0) / positions.length) * 10) / 10
+    );
   }, [keywords]);
 
   // Average position per day from ranking history.
@@ -55,9 +57,16 @@ export function Dashboard() {
       <PageHeader title={t("dashboard.title")} />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Kpi label={t("dashboard.seoScore")} value={latest ? `${latest.seoScore}` : "—"} suffix="/100" />
+        <Kpi
+          label={t("dashboard.seoScore")}
+          value={latest ? `${latest.seoScore}` : "—"}
+          suffix="/100"
+        />
         <Kpi label={t("dashboard.keywords")} value={`${keywords?.length ?? 0}`} />
-        <Kpi label={t("dashboard.avgPosition")} value={avgPosition !== null ? `${avgPosition}` : "—"} />
+        <Kpi
+          label={t("dashboard.avgPosition")}
+          value={avgPosition !== null ? `${avgPosition}` : "—"}
+        />
         <Kpi
           label={t("dashboard.criticalIssues")}
           value={latest ? `${latest.issuesCritical}` : "—"}
@@ -67,15 +76,25 @@ export function Dashboard() {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
-          <h2 className="mb-4 text-sm font-medium text-text-2">{t("dashboard.rankingTrend")}</h2>
+          <h2 className="mb-4 text-sm font-medium text-text-2">
+            {t("dashboard.rankingTrend")}
+          </h2>
           {trend.length === 0 ? (
             <EmptyState>{t("common.noData")}</EmptyState>
           ) : (
             <ResponsiveContainer width="100%" height={260}>
               <LineChart data={trend} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
                 <CartesianGrid stroke="#1E1E2E" vertical={false} />
-                <XAxis dataKey="day" tick={{ fill: "#94A3B8", fontSize: 11 }} stroke="#1E1E2E" />
-                <YAxis reversed tick={{ fill: "#94A3B8", fontSize: 11 }} stroke="#1E1E2E" />
+                <XAxis
+                  dataKey="day"
+                  tick={{ fill: "#94A3B8", fontSize: 11 }}
+                  stroke="#1E1E2E"
+                />
+                <YAxis
+                  reversed
+                  tick={{ fill: "#94A3B8", fontSize: 11 }}
+                  stroke="#1E1E2E"
+                />
                 <Tooltip
                   contentStyle={{
                     background: "#111118",
@@ -84,14 +103,22 @@ export function Dashboard() {
                     color: "#F1F5F9",
                   }}
                 />
-                <Line type="monotone" dataKey="avg" stroke="#3B82F6" strokeWidth={2} dot={false} />
+                <Line
+                  type="monotone"
+                  dataKey="avg"
+                  stroke="#3B82F6"
+                  strokeWidth={2}
+                  dot={false}
+                />
               </LineChart>
             </ResponsiveContainer>
           )}
         </Card>
 
         <Card>
-          <h2 className="mb-4 text-sm font-medium text-text-2">{t("dashboard.topMovers")}</h2>
+          <h2 className="mb-4 text-sm font-medium text-text-2">
+            {t("dashboard.topMovers")}
+          </h2>
           <TopMovers keywords={keywords ?? []} />
         </Card>
       </div>
@@ -100,7 +127,6 @@ export function Dashboard() {
     </div>
   );
 }
-
 
 function Kpi({
   label,
@@ -124,14 +150,27 @@ function Kpi({
   );
 }
 
-function TopMovers({ keywords }: { keywords: { term: string; rankings: { position: number; previousPosition: number | null }[] }[] }) {
+function TopMovers({
+  keywords,
+}: {
+  keywords: {
+    term: string;
+    rankings: { position: number; previousPosition: number | null }[];
+  }[];
+}) {
   const movers = keywords
     .map((k) => {
       const r = k.rankings[0];
       if (!r || r.previousPosition == null) return null;
-      return { term: k.term, delta: r.previousPosition - r.position, position: r.position };
+      return {
+        term: k.term,
+        delta: r.previousPosition - r.position,
+        position: r.position,
+      };
     })
-    .filter((m): m is { term: string; delta: number; position: number } => !!m && m.delta !== 0)
+    .filter(
+      (m): m is { term: string; delta: number; position: number } => !!m && m.delta !== 0,
+    )
     .sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta))
     .slice(0, 6);
 

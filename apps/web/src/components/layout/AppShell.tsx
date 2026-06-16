@@ -5,13 +5,7 @@ import type { ReactNode } from "react";
 import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { OrganizationSwitcher, UserButton } from "@clerk/clerk-react";
-import {
-  LayoutDashboard,
-  Search,
-  FileSearch,
-  FileText,
-  Settings,
-} from "lucide-react";
+import { LayoutDashboard, Search, FileSearch, FileText, Settings } from "lucide-react";
 import { useMe } from "@/hooks/useApi";
 import { ProjectSelector } from "@/components/projects/ProjectSelector";
 

@@ -7,11 +7,7 @@ import { createRankWorker } from "./rankWorker.js";
 import { createAiWorker } from "./aiWorker.js";
 import { startScheduler } from "./scheduler.js";
 
-const workers = [
-  createCrawlWorker(),
-  createRankWorker(),
-  createAiWorker(),
-];
+const workers = [createCrawlWorker(), createRankWorker(), createAiWorker()];
 
 const scheduler = startScheduler();
 

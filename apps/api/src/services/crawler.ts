@@ -128,9 +128,8 @@ async function inspectPage(
       return {
         title: document.title || null,
         metaDescription:
-          document
-            .querySelector('meta[name="description"]')
-            ?.getAttribute("content") ?? null,
+          document.querySelector('meta[name="description"]')?.getAttribute("content") ??
+          null,
         h1Count: document.querySelectorAll("h1").length,
         imagesMissingAlt: Array.from(document.querySelectorAll("img")).filter(
           (img) => !img.getAttribute("alt"),

@@ -9,7 +9,13 @@ import {
   useClusterKeywords,
   type Keyword,
 } from "@/hooks/useResources";
-import { Button, Badge, EmptyState, PageHeader, Spinner } from "@/components/ui/primitives";
+import {
+  Button,
+  Badge,
+  EmptyState,
+  PageHeader,
+  Spinner,
+} from "@/components/ui/primitives";
 import { Modal } from "@/components/ui/Modal";
 import { ProjectsEmpty } from "@/components/projects/ProjectsEmpty";
 
@@ -27,7 +33,11 @@ export function Keywords() {
   return (
     <div>
       <PageHeader title={t("keywords.title")}>
-        <Button variant="ghost" onClick={() => cluster.mutate()} disabled={cluster.isPending}>
+        <Button
+          variant="ghost"
+          onClick={() => cluster.mutate()}
+          disabled={cluster.isPending}
+        >
           <Layers size={16} /> {t("keywords.cluster_action")}
         </Button>
         <Button variant="ghost" onClick={() => check.mutate()} disabled={check.isPending}>
@@ -64,7 +74,11 @@ export function Keywords() {
         </div>
       )}
 
-      <AddKeywordsModal open={open} onClose={() => setOpen(false)} projectId={activeProjectId} />
+      <AddKeywordsModal
+        open={open}
+        onClose={() => setOpen(false)}
+        projectId={activeProjectId}
+      />
     </div>
   );
 }
@@ -75,7 +89,9 @@ function Row({ kw, notRanked }: { kw: Keyword; notRanked: string }) {
   return (
     <tr className="border-b border-border/50 last:border-0">
       <Td className="text-text-1">{kw.term}</Td>
-      <Td className="font-mono">{r ? r.position : <span className="text-text-2">{notRanked}</span>}</Td>
+      <Td className="font-mono">
+        {r ? r.position : <span className="text-text-2">{notRanked}</span>}
+      </Td>
       <Td>
         {delta == null || delta === 0 ? (
           <span className="inline-flex items-center text-text-2">
@@ -113,7 +129,10 @@ function AddKeywordsModal({
   const [text, setText] = useState("");
 
   async function submit() {
-    const terms = text.split("\n").map((s) => s.trim()).filter(Boolean);
+    const terms = text
+      .split("\n")
+      .map((s) => s.trim())
+      .filter(Boolean);
     if (terms.length === 0) return;
     await add.mutateAsync(terms);
     setText("");
@@ -144,6 +163,12 @@ function AddKeywordsModal({
 function Th({ children }: { children: React.ReactNode }) {
   return <th className="px-4 py-3 font-medium">{children}</th>;
 }
-function Td({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+function Td({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return <td className={`px-4 py-3 ${className}`}>{children}</td>;
 }

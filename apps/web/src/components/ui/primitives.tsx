@@ -35,7 +35,13 @@ export function Card({
 
 type Tone = "primary" | "success" | "danger" | "warning" | "neutral";
 
-export function Badge({ tone = "neutral", children }: { tone?: Tone; children: ReactNode }) {
+export function Badge({
+  tone = "neutral",
+  children,
+}: {
+  tone?: Tone;
+  children: ReactNode;
+}) {
   const tones: Record<Tone, string> = {
     primary: "border-primary/30 bg-primary/10 text-primary",
     success: "border-success/30 bg-success/10 text-success",
@@ -69,13 +75,7 @@ export function EmptyState({ children }: { children: ReactNode }) {
   );
 }
 
-export function PageHeader({
-  title,
-  children,
-}: {
-  title: string;
-  children?: ReactNode;
-}) {
+export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="mb-6 flex items-center justify-between gap-4">
       <h1 className="text-2xl font-semibold">{title}</h1>

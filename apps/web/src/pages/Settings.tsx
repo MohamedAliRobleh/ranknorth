@@ -40,19 +40,26 @@ export function Settings() {
       <div className="space-y-6">
         {/* Organization + status */}
         <Card>
-          <h2 className="text-sm font-medium text-text-2">{t("settings.organization")}</h2>
+          <h2 className="text-sm font-medium text-text-2">
+            {t("settings.organization")}
+          </h2>
           <div className="mt-3 flex items-center justify-between">
             <span className="text-lg font-medium">{me.organization.name}</span>
-            <Badge tone={me.organization.subscriptionStatus === "ACTIVE" ? "success" : "warning"}>
+            <Badge
+              tone={
+                me.organization.subscriptionStatus === "ACTIVE" ? "success" : "warning"
+              }
+            >
               {t(`status.${me.organization.subscriptionStatus}`)}
             </Badge>
           </div>
-          {me.organization.subscriptionStatus === "TRIALING" && me.organization.trialEndsAt && (
-            <p className="mt-2 text-sm text-text-2">
-              {t("settings.trialEnds")}{" "}
-              {new Date(me.organization.trialEndsAt).toLocaleDateString(i18n.language)}
-            </p>
-          )}
+          {me.organization.subscriptionStatus === "TRIALING" &&
+            me.organization.trialEndsAt && (
+              <p className="mt-2 text-sm text-text-2">
+                {t("settings.trialEnds")}{" "}
+                {new Date(me.organization.trialEndsAt).toLocaleDateString(i18n.language)}
+              </p>
+            )}
           <div className="mt-4 flex gap-2">
             <Button variant="ghost" onClick={openPortal}>
               {t("settings.manageBilling")}
@@ -75,7 +82,9 @@ export function Settings() {
 
         {/* Google Search Console */}
         <Card>
-          <h2 className="text-sm font-medium text-text-2">{t("settings.integrations")}</h2>
+          <h2 className="text-sm font-medium text-text-2">
+            {t("settings.integrations")}
+          </h2>
           <div className="mt-3 flex items-center justify-between">
             <span className="text-text-1">Google Search Console</span>
             {gsc.data?.connected ? (
@@ -106,14 +115,31 @@ export function Settings() {
                 >
                   <p className="font-medium">{p.plan}</p>
                   <p className="mt-1 font-mono text-2xl">
-                    {p.priceMonthly}$<span className="text-sm text-text-2">{t("plans.perMonth")}</span>
+                    {p.priceMonthly}$
+                    <span className="text-sm text-text-2">{t("plans.perMonth")}</span>
                   </p>
                   <ul className="mt-3 space-y-1 text-xs text-text-2">
-                    <li>{p.maxProjects} {t("plans.sites")}</li>
-                    <li>{p.maxKeywords} {t("plans.keywords")}</li>
-                    <li>{p.maxUsers ?? t("plans.unlimited")} {t("plans.users")}</li>
-                    {p.pdfReports && <li className="flex items-center gap-1"><Check size={12} />{t("plans.pdfReports")}</li>}
-                    {p.whiteLabel && <li className="flex items-center gap-1"><Check size={12} />{t("plans.whiteLabel")}</li>}
+                    <li>
+                      {p.maxProjects} {t("plans.sites")}
+                    </li>
+                    <li>
+                      {p.maxKeywords} {t("plans.keywords")}
+                    </li>
+                    <li>
+                      {p.maxUsers ?? t("plans.unlimited")} {t("plans.users")}
+                    </li>
+                    {p.pdfReports && (
+                      <li className="flex items-center gap-1">
+                        <Check size={12} />
+                        {t("plans.pdfReports")}
+                      </li>
+                    )}
+                    {p.whiteLabel && (
+                      <li className="flex items-center gap-1">
+                        <Check size={12} />
+                        {t("plans.whiteLabel")}
+                      </li>
+                    )}
                   </ul>
                   <div className="mt-4">
                     {current ? (

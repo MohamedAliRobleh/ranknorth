@@ -31,10 +31,7 @@ export const requireAuth = createMiddleware<AppEnv>(async (c, next) => {
 
   // A tenant context is mandatory: the user must have an active organization.
   if (!auth.orgId) {
-    return c.json(
-      { error: "No active organization", code: "NO_ACTIVE_ORG" },
-      403,
-    );
+    return c.json({ error: "No active organization", code: "NO_ACTIVE_ORG" }, 403);
   }
 
   c.set("auth", {

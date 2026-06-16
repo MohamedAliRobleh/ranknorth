@@ -13,7 +13,12 @@ test("GET /health returns ok", async () => {
 });
 
 test("authenticated routes reject unauthenticated requests with 401", async () => {
-  for (const path of ["/api/me", "/api/projects", "/api/keywords", "/api/billing/plans"]) {
+  for (const path of [
+    "/api/me",
+    "/api/projects",
+    "/api/keywords",
+    "/api/billing/plans",
+  ]) {
     const res = await app.request(path);
     assert.equal(res.status, 401, `${path} should be 401`);
   }

@@ -12,7 +12,12 @@ const createSchema = z.object({
   domain: z
     .string()
     .min(3)
-    .transform((d) => d.replace(/^https?:\/\//, "").replace(/\/+$/, "").toLowerCase()),
+    .transform((d) =>
+      d
+        .replace(/^https?:\/\//, "")
+        .replace(/\/+$/, "")
+        .toLowerCase(),
+    ),
   language: z.enum(["FR", "EN"]).default("FR"),
 });
 

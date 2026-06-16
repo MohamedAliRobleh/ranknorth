@@ -24,8 +24,8 @@ export function RequireOrganization({ children }: { children: ReactNode }) {
         <div className="text-center">
           <h2 className="text-xl font-medium">Créez votre espace de travail</h2>
           <p className="mt-2 max-w-sm text-sm text-text-2">
-            Commencez votre essai gratuit de 14 jours. Vous pourrez inviter votre
-            équipe ensuite.
+            Commencez votre essai gratuit de 14 jours. Vous pourrez inviter votre équipe
+            ensuite.
           </p>
         </div>
         <CreateOrganization

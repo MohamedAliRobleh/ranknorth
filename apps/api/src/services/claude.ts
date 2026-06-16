@@ -157,7 +157,12 @@ function summarizeIssues(issues: AuditIssue[]): string {
   for (const issue of issues) {
     const existing = counts.get(issue.type);
     if (existing) existing.count++;
-    else counts.set(issue.type, { severity: issue.severity, count: 1, sample: issue.message });
+    else
+      counts.set(issue.type, {
+        severity: issue.severity,
+        count: 1,
+        sample: issue.message,
+      });
   }
   return [...counts.entries()]
     .sort((a, b) => severityRank(b[1].severity) - severityRank(a[1].severity))

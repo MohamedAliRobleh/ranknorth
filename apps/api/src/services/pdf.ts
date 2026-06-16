@@ -18,13 +18,12 @@ type Recommendation = {
 };
 
 const escapeHtml = (s: string) =>
-  s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  s.replace(
+    /[&<>"]/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!,
+  );
 
-function buildHtml(
-  report: AuditReport,
-  project: Project,
-  whiteLabel: boolean,
-): string {
+function buildHtml(report: AuditReport, project: Project, whiteLabel: boolean): string {
   const issues = (report.issues as unknown as Issue[]) ?? [];
   const recs = (report.recommendations as unknown as Recommendation[]) ?? [];
   const brand = whiteLabel ? "SEO Report" : "RankNorth";

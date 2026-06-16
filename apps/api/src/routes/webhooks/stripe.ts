@@ -74,9 +74,7 @@ stripeWebhook.post("/", async (c) => {
     case "invoice.payment_failed": {
       const invoice = event.data.object;
       const customerId =
-        typeof invoice.customer === "string"
-          ? invoice.customer
-          : invoice.customer?.id;
+        typeof invoice.customer === "string" ? invoice.customer : invoice.customer?.id;
       if (customerId) {
         await prisma.organization.updateMany({
           where: { stripeCustomerId: customerId },

@@ -1,8 +1,20 @@
 import { useTranslation } from "react-i18next";
 import { Play } from "lucide-react";
 import { useActiveProject } from "@/hooks/useActiveProject";
-import { useAudits, useRunAudit, type AuditReport, type Recommendation } from "@/hooks/useResources";
-import { Button, Badge, Card, EmptyState, PageHeader, Spinner } from "@/components/ui/primitives";
+import {
+  useAudits,
+  useRunAudit,
+  type AuditReport,
+  type Recommendation,
+} from "@/hooks/useResources";
+import {
+  Button,
+  Badge,
+  Card,
+  EmptyState,
+  PageHeader,
+  Spinner,
+} from "@/components/ui/primitives";
 import { ProjectsEmpty } from "@/components/projects/ProjectsEmpty";
 
 export function Audit() {
@@ -45,8 +57,16 @@ function AuditDetail({ report }: { report: AuditReport }) {
       <div className="grid gap-4 sm:grid-cols-4">
         <Stat label={t("audit.score")} value={`${report.seoScore}/100`} />
         <Stat label={t("audit.pagesCrawled")} value={`${report.crawledPages}`} />
-        <Stat label={t("audit.critical")} value={`${report.issuesCritical}`} tone="danger" />
-        <Stat label={t("audit.warning")} value={`${report.issuesWarning}`} tone="warning" />
+        <Stat
+          label={t("audit.critical")}
+          value={`${report.issuesCritical}`}
+          tone="danger"
+        />
+        <Stat
+          label={t("audit.warning")}
+          value={`${report.issuesWarning}`}
+          tone="warning"
+        />
       </div>
 
       {running && <Spinner label={t("audit.running")} />}
@@ -82,7 +102,9 @@ function AuditDetail({ report }: { report: AuditReport }) {
         </Card>
 
         <Card>
-          <h2 className="mb-4 text-sm font-medium text-text-2">{t("audit.recommendations")}</h2>
+          <h2 className="mb-4 text-sm font-medium text-text-2">
+            {t("audit.recommendations")}
+          </h2>
           {report.recommendations.length === 0 ? (
             <p className="text-sm text-text-2">{t("audit.noRecommendations")}</p>
           ) : (
@@ -101,7 +123,11 @@ function AuditDetail({ report }: { report: AuditReport }) {
 function RecommendationItem({ rec }: { rec: Recommendation }) {
   const { t } = useTranslation();
   const tone =
-    rec.priority === "HIGH" ? "danger" : rec.priority === "MEDIUM" ? "warning" : "neutral";
+    rec.priority === "HIGH"
+      ? "danger"
+      : rec.priority === "MEDIUM"
+        ? "warning"
+        : "neutral";
   return (
     <li className="border-l-2 border-border pl-3">
       <div className="flex items-center gap-2">
@@ -125,7 +151,8 @@ function Stat({
   value: string;
   tone?: "danger" | "warning";
 }) {
-  const color = tone === "danger" ? "text-danger" : tone === "warning" ? "text-warning" : "";
+  const color =
+    tone === "danger" ? "text-danger" : tone === "warning" ? "text-warning" : "";
   return (
     <Card>
       <p className="text-sm text-text-2">{label}</p>

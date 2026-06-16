@@ -47,7 +47,9 @@ async function main() {
       metadata: { ranknorth_plan: plan },
     });
     results[ENV_KEYS[plan]] = price.id;
-    console.info(`✓ ${PLAN_NAMES[plan]}: ${PLAN_LIMITS[plan].priceMonthly} CAD/mo → ${price.id}`);
+    console.info(
+      `✓ ${PLAN_NAMES[plan]}: ${PLAN_LIMITS[plan].priceMonthly} CAD/mo → ${price.id}`,
+    );
   }
 
   console.info("\nAdd these to your .env:");

@@ -17,7 +17,11 @@ export class GscError extends Error {
 }
 
 function oauthClient() {
-  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !env.GOOGLE_OAUTH_REDIRECT_URI) {
+  if (
+    !env.GOOGLE_CLIENT_ID ||
+    !env.GOOGLE_CLIENT_SECRET ||
+    !env.GOOGLE_OAUTH_REDIRECT_URI
+  ) {
     throw new GscError("Google OAuth credentials are not configured");
   }
   return new google.auth.OAuth2(
@@ -103,7 +107,9 @@ async function authorizedClient(organizationId: string) {
       data: {
         accessToken: tokens.access_token ?? integration.accessToken,
         refreshToken: tokens.refresh_token ?? integration.refreshToken,
-        expiresAt: tokens.expiry_date ? new Date(tokens.expiry_date) : integration.expiresAt,
+        expiresAt: tokens.expiry_date
+          ? new Date(tokens.expiry_date)
+          : integration.expiresAt,
       },
     });
   });
@@ -156,7 +162,5 @@ export async function listSites(organizationId: string): Promise<string[]> {
   const auth = await authorizedClient(organizationId);
   const webmasters = google.webmasters({ version: "v3", auth });
   const res = await webmasters.sites.list();
-  return (res.data.siteEntry ?? [])
-    .map((s) => s.siteUrl)
-    .filter((u): u is string => !!u);
+  return (res.data.siteEntry ?? []).map((s) => s.siteUrl).filter((u): u is string => !!u);
 }

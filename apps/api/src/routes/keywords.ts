@@ -61,7 +61,10 @@ keywordsRoute.post("/", async (c) => {
   }
 
   // Best-effort enrichment.
-  let metrics = new Map<string, { searchVolume: number | null; difficulty: number | null }>();
+  let metrics = new Map<
+    string,
+    { searchVolume: number | null; difficulty: number | null }
+  >();
   try {
     const data = await getKeywordMetrics(unique, project.language);
     metrics = new Map(data.map((m) => [m.term.toLowerCase(), m]));
