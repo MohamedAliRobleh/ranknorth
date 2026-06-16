@@ -42,7 +42,7 @@ pnpm install
 cp .env.example .env          # fill in real values
 pnpm db:generate              # generate Prisma client
 pnpm db:migrate               # apply migrations to your Neon dev branch
-pnpm db:seed                  # optional demo data
+pnpm db:seed                  # rich demo data (2 sites, ~4 weeks of rankings, audits)
 pnpm dev                      # runs web + api together
 ```
 
@@ -96,6 +96,11 @@ pnpm dev                      # runs web + api together
 
 ### Post-sprint hardening
 
+- **Rich demo seed** (`packages/db/src/seed.ts`) — 2 sites (FR + EN), 15 keywords with metrics/intent/clusters, ~4 weeks of ranking history (powers the trend chart + top movers), and completed audit reports with issues + recommendations. The dashboard is tenant-scoped, so to see it live attach the data to **your** Clerk org:
+  ```bash
+  SEED_CLERK_ORG_ID=org_xxx pnpm db:seed   # org id from /api/me or the Clerk dashboard
+  ```
+  The `buildSeries` generator is unit-tested (4/4).
 - **Daily SERP scheduler** (`workers/scheduler.ts`) — enqueues a rank check for every project once per day, guarded by a Redis day-key so only one worker instance runs the sweep.
 - **Integration tests** — `src/app.test.ts` exercises the full Hono middleware stack in-process via `app.request()` (health, 401 gating, webhook signature rejection, public callback redirect, 404). **15/15 tests pass** (`pnpm --filter @ranknorth/api test`).
 - **Docs** — [`docs/API.md`](docs/API.md) (endpoint reference) and [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) (step-by-step production deploy).
